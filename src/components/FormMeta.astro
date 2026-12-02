@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+interface Props { subject: string; }
+const { subject } = Astro.props;
+---
+{site.formAccessKey && <input type="hidden" name="access_key" value={site.formAccessKey} />}
+<input type="hidden" name="subject" value={`${subject} | ${site.name} website`} />
+<input type="hidden" name="from_name" value={`${site.name} website`} />
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />

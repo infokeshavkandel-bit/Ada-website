@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import { team, site } from '../data/site';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+const initials = (n: string) => n.split(' ').map((x) => x[0]).join('');
+const people = team.map((t) => ({ '@context': 'https://schema.org', '@type': 'Person', name: t.name, jobTitle: t.role, worksFor: { '@type': 'Organization', name: site.name } }));
+---
+<Layout title="About" description="Meet the eight-person Anchor Digital Agency team in Kathmandu, and how we handle security, privacy and AI on client work." schema={people}>
+  <section class="wrap page-head">
+    <p class="crumbs"><a href={href('')}>Home</a> / About</p>
+    <h1>A small studio in Kathmandu that builds like a product team.</h1>
+    <p class="lede">We are eight designers, engineers and operators working together in one office. We take on a few projects at a time, so the people you meet on the first call are the people who build your product.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><p class="label">Team</p><h2>The people you will work with.</h2></div>
+      <div class="team">{team.map((t) => <div><span class="avatar" aria-hidden="true">{initials(t.name)}</span><strong>{t.name}</strong><span>{t.role}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="gap:18px"><p class="label">Why Kathmandu</p><h2>A real talent base, in a useful time zone.</h2></div>
+      <div class="prose">
+        <p>Nepal's IT service exports have grown fast, to an estimated one billion US dollars in 2025, and most of that work goes to clients in the US, UK and Australia. Remote delivery to Western teams is normal work here.</p>
+        <p>Kathmandu sits at UTC+5:45. Our working day covers your UK morning, overlaps fully with the Gulf and much of Australia's afternoon, and leaves us time to finish work while you sleep.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="gap:18px"><p class="label">Security and privacy</p><h2>How we look after your code and data.</h2></div>
+      <div class="prose">
+        <ul>
+          <li><strong>Your accounts, your keys.</strong> Code, hosting, domains and API keys stay in accounts you own. We work as invited users.</li>
+          <li><strong>Least access.</strong> We use staging data where we can, and production access only when the task needs it.</li>
+          <li><strong>Paperwork ready.</strong> We sign NDAs, and we offer a data processing agreement that follows UK GDPR.</li>
+          <li><strong>Secure by habit.</strong> Two-factor sign-in on every tool, password manager for shared secrets, code review on every change.</li>
+          <li><strong>AI with care.</strong> We do not paste your confidential data into consumer AI tools. AI features use business API accounts that do not train on your data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

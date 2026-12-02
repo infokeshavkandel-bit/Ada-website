@@ -1,0 +1,228 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site, nav } from '../data/site';
+import { linker } from '../lib/link';
+
+interface Props { title: string; description: string; schema?: object[]; }
+const { title, description, schema = [] } = Astro.props;
+const path = Astro.url.pathname;
+const href = linker(path);
+const canonical = new URL(path.replace(/\.html$/, '').replace(/index$/, ''), site.url).toString();
+const fullTitle = title === site.name ? `${site.name} | Product design and engineering from Kathmandu` : `${title} | ${site.name}`;
+const current = path.replace(/\.html$/, '').replace(/^\/|\/$/g, '');
+const fonts = 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap';
+const formLive = Boolean(site.formEndpoint && (site.formAccessKey || !site.formEndpoint.includes('web3forms')));
+const bookHref = site.bookingUrl || href('contact#brief');
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  description: 'Product design and engineering studio in Kathmandu building conversion-focused websites, MVPs and AI automations for UK and international companies.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
+  areaServed: ['GB', 'US', 'AU', 'EU', 'NP'],
+  knowsAbout: ['Web design', 'Product design', 'Next.js', 'Astro', 'Webflow', 'Framer', 'React Native', 'AI automation'],
+  ...(site.linkedin ? { sameAs: [site.linkedin, site.clutch].filter(Boolean) } : {}),
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="claude:viewport-fit-sides" content="cover" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b1d3f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1d3f'/%3E%3Ccircle cx='16' cy='8.5' r='2.6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3Cpath d='M16 11.2v13.3M11.5 15h9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M8 19.5c.6 3.6 3.9 5.6 8 5.6s7.4-2 8-5.6' stroke='%23c8102e' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href={fonts} onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href={fonts} /></noscript>
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+</head>
+<body data-hours={`${site.hours.start}-${site.hours.end}`} data-endpoint={formLive ? site.formEndpoint : ''} data-email={site.email}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href={href('')}>
+        <Logo />
+        <span>Anchor<small>Digital Agency · KTM</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        {nav.map((n) => <a href={href(n.href)} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn btn-primary btn-sm" href={bookHref}>{site.bookingUrl ? 'Book a call' : 'Send a brief'}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="stack">
+          <a class="brand" href={href('')}><Logo /><span>Anchor<small>Digital Agency · KTM</small></span></a>
+          <p style="color:var(--muted);max-width:32ch">Product design and engineering studio in Kathmandu. We work UK hours every morning.</p>
+          <div class="copyline"><code>{site.email}</code><button class="btn btn-ghost btn-sm" data-copy={site.email}>Copy email</button></div>
+        </div>
+        <div><p class="label" style="margin-bottom:12px">Services</p><ul>
+          <li><a href={href('services/websites')}>Conversion websites</a></li>
+          <li><a href={href('services/product')}>Product design and MVPs</a></li>
+          <li><a href={href('services/ai')}>AI automation</a></li>
+          <li><a href={href('pricing')}>Pricing</a></li>
+        </ul></div>
+        <div><p class="label" style="margin-bottom:12px">Studio</p><ul>
+          <li><a href={href('work')}>Work</a></li>
+          <li><a href={href('process')}>Process</a></li>
+          <li><a href={href('about')}>About and team</a></li>
+          <li><a href={href('insights/mvp-cost-nepal')}>What an MVP costs</a></li>
+        </ul></div>
+        <div><p class="label" style="margin-bottom:12px">Contact</p><ul>
+          <li><a href={href('contact')}>Start a project</a></li>
+          <li><a href={href('contact#teardown')}>Free website teardown</a></li>
+          {site.linkedin && <li><a href={site.linkedin}>LinkedIn</a></li>}
+          {site.clutch && <li><a href={site.clutch}>Clutch reviews</a></li>}
+          {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>}
+        </ul></div>
+      </div>
+      <div class="foot-base">
+        <span>© {new Date().getFullYear()} {site.name}. Kathmandu, Nepal.</span>
+        <span class="mono">UTC+5:45 · Built with Astro · No tracking cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const body = document.body;
+    $$('link[rel=preload][as=style]').forEach((l) => (l.rel = 'stylesheet'));
+
+    // Mobile nav
+    const t = $('.nav-toggle'), n = $('#nav');
+    t && t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Close' : 'Menu'; });
+
+    // Copy buttons
+    $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const text = b.dataset.copy || ($(b.dataset.copyFrom) || {}).textContent || '';
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch { const el = b.previousElementSibling; if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } b.textContent = 'Selected, press Ctrl+C'; }
+      setTimeout(() => (b.textContent = label), 2200);
+    }));
+
+    // Live overlap clock (Kathmandu vs London)
+    const clock = $('[data-clock]');
+    if (clock) {
+      const [hs, he] = body.dataset.hours.split('-').map(Number);
+      const fmt = (tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      const parts = (tz) => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: 'numeric', minute: 'numeric', weekday: 'short', hour12: false }).formatToParts(new Date()); const g = (k) => (p.find((x) => x.type === k) || {}).value; return { h: +g('hour') % 24, m: +g('minute'), d: g('weekday') }; };
+      const tick = () => {
+        $('[data-ktm]', clock).textContent = fmt('Asia/Kathmandu');
+        $('[data-ldn]', clock).textContent = fmt('Europe/London');
+        const k = parts('Asia/Kathmandu');
+        const mins = k.h * 60 + k.m;
+        const open = mins >= hs * 60 && mins < he * 60 && !['Sat'].includes(k.d);
+        const pill = $('[data-status]', clock);
+        pill.textContent = open ? 'Studio open' : 'Studio closed';
+        pill.classList.toggle('off', !open);
+        // London time when the studio closes today
+        const ldn = parts('Europe/London');
+        const ldnMins = ldn.h * 60 + ldn.m;
+        let diff = mins - ldnMins; if (diff < 0) diff += 1440;
+        const closeLdn = ((he * 60 - diff) + 1440) % 1440;
+        const openLdn = ((hs * 60 - diff) + 1440) % 1440;
+        const hm = (x) => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+        $('[data-overlap]', clock).textContent = hm(Math.max(openLdn, 540)) + '–' + hm(closeLdn);
+      };
+      tick(); setInterval(tick, 20000);
+    }
+
+    // Currency switch
+    const seg = $('[data-currency]');
+    if (seg) {
+      let cur = 'GBP';
+      try { cur = localStorage.getItem('ada-cur') || cur; } catch {}
+      const apply = (c) => {
+        $$('button', seg).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cur === c));
+        $$('[data-price]').forEach((el) => { const v = JSON.parse(el.dataset.price); el.textContent = v[c]; });
+        try { localStorage.setItem('ada-cur', c); } catch {}
+      };
+      $$('button', seg).forEach((b) => b.addEventListener('click', () => apply(b.dataset.cur)));
+      apply(cur);
+    }
+
+    // Speed check (Google PageSpeed Insights API, mobile)
+    const sc = $('[data-speedcheck]');
+    if (sc) {
+      const form = $('form', sc), out = $('[data-out]', sc), msg = $('[data-msg]', sc);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let url = $('input', form).value.trim();
+        if (!url) return;
+        if (!/^https?:\/\//.test(url)) url = 'https://' + url;
+        msg.hidden = false; out.hidden = true;
+        msg.textContent = 'Testing ' + url + ' on a simulated mid-range phone. This takes 20 to 40 seconds.';
+        try {
+          const api = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=' + encodeURIComponent(url);
+          const r = await fetch(api); if (!r.ok) throw new Error(r.status);
+          const j = await r.json();
+          const a = j.lighthouseResult.audits;
+          const score = Math.round(j.lighthouseResult.categories.performance.score * 100);
+          const lcp = a['largest-contentful-paint'].numericValue / 1000;
+          const tbt = a['total-blocking-time'].numericValue;
+          const cls = a['cumulative-layout-shift'].numericValue;
+          const set = (k, v, good) => { const el = $('[data-' + k + ']', out); el.textContent = v; el.className = good ? 'ok' : 'bad'; };
+          set('score', score, score >= 90); set('lcp', lcp.toFixed(1) + 's', lcp <= 2.5);
+          set('tbt', Math.round(tbt) + 'ms', tbt <= 200); set('cls', cls.toFixed(2), cls <= 0.1);
+          out.hidden = false;
+          const fails = [score < 90, lcp > 2.5, tbt > 200, cls > 0.1].filter(Boolean).length;
+          msg.textContent = fails ? `Your site misses ${fails} of 4 targets. A free teardown shows you which fixes matter most.` : 'Your site passes all four targets. A teardown can still find conversion and accessibility wins.';
+          const tf = document.getElementById('teardown-url'); if (tf) tf.value = url;
+        } catch (err) {
+          msg.textContent = 'The speed test could not run from this page. Send us the address below and we will test it for you as part of the free teardown.';
+          const tf = document.getElementById('teardown-url'); if (tf) tf.value = url;
+        }
+      });
+    }
+
+    // Lead forms
+    $$('form[data-lead]').forEach((f) => {
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $('[data-error]', f); err.hidden = true;
+        if (!f.checkValidity()) { err.textContent = 'Please fill in the fields marked as required.'; err.hidden = false; f.reportValidity(); return; }
+        const data = new FormData(f);
+        const lines = [];
+        for (const [k, v] of data.entries()) if (v && !['access_key', 'botcheck', 'subject', 'from_name'].includes(k)) lines.push(k + ': ' + v);
+        const brief = lines.join('\n');
+        const done = $('[data-done]', f.parentElement);
+        const endpoint = body.dataset.endpoint;
+        if (endpoint) {
+          try {
+            const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+            if (!r.ok) throw new Error();
+            f.hidden = true; done.hidden = false; $('[data-sent]', done).hidden = false; return;
+          } catch { err.textContent = 'Your message did not send. Copy it below and email us instead.'; err.hidden = false; }
+        }
+        f.hidden = true; done.hidden = false;
+        const manual = $('[data-manual]', done); manual.hidden = false;
+        $('pre', manual).textContent = brief;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

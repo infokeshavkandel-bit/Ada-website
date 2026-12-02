@@ -1,0 +1,6 @@
+---
+import { currencies } from '../data/site';
+---
+<div class="seg" data-currency role="group" aria-label="Show prices in">
+  {currencies.map((c) => <button type="button" data-cur={c} aria-pressed={c === 'GBP' ? 'true' : 'false'}>{c}</button>)}
+</div>

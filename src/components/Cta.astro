@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+const { title = 'Tell us what you are building.', text = 'You get a written reply within one UK business day, with a rough price range and the questions we would ask first.' } = Astro.props;
+---
+<section class="band section">
+  <div class="wrap cta">
+    <div class="stack" style="gap:18px">
+      <p class="label">Next step</p>
+      <h2>{title}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href={href('contact#brief')}>Start a project <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href={site.bookingUrl || href('contact#teardown')}>{site.bookingUrl ? 'Book a 15-min call' : 'Get a free teardown'}</a>
+    </div>
+  </div>
+</section>

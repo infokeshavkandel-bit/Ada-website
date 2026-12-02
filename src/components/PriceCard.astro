@@ -1,0 +1,16 @@
+---
+import type { Package } from '../data/site';
+import { symbols } from '../data/site';
+interface Props { pkg: Package; }
+const { pkg } = Astro.props;
+const fmt = pkg.from ? Object.fromEntries(Object.entries(pkg.from).map(([c, v]) => [c, symbols[c as keyof typeof symbols] + v.toLocaleString('en-GB')])) : null;
+---
+<article class:list={['price', { featured: pkg.featured }]}>
+  <div class="meta"><span>{pkg.timeline}</span>{pkg.featured && <span style="color:var(--accent)">Most chosen</span>}</div>
+  <h3>{pkg.name}</h3>
+  <p>{pkg.summary}</p>
+  <div class="amt">
+    {fmt ? <><small>from </small><span data-price={JSON.stringify(fmt)}>{fmt.GBP}</span><small>{pkg.unit ?? ''}</small></> : <span>Free</span>}
+  </div>
+  <ul>{pkg.includes.map((i) => <li>{i}</li>)}</ul>
+</article>

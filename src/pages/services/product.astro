@@ -1,0 +1,24 @@
+---
+import Service from '../../components/Service.astro';
+---
+<Service
+  title="Product design and MVP development"
+  description="Discovery sprints, UX and UI design, and web or mobile MVP development in fixed-price milestones, from a Kathmandu studio working UK hours."
+  eyebrow="Products"
+  headline="From idea to a product people pay for, in fixed-price steps."
+  lede="We start with a short paid discovery sprint, so you see a clickable prototype and a fixed quote before you commit to a build. Then we design and ship your web or mobile product in milestones, with a demo at the end of each one."
+  group="Products"
+  outcomes={[
+    { t: 'A tested idea before a big spend', p: 'Interviews, a clickable prototype and a technical plan in one to three weeks. You can take the plan to any team.' },
+    { t: 'A product that can grow', p: 'A design system, typed code, automated tests and CI from the first sprint, so version two does not start with a rewrite.' },
+    { t: 'No surprises on budget', p: 'Milestones with a fixed price each. Anything new is estimated and agreed before we build it.' },
+  ]}
+  stack={[
+    { name: 'Figma', use: 'Research, prototypes and a tokenised design system you keep.' },
+    { name: 'Next.js and TypeScript', use: 'Web apps, dashboards and SaaS products.' },
+    { name: 'React Native or Flutter', use: 'iOS and Android apps from one codebase.' },
+    { name: 'Node, FastAPI, Postgres', use: 'APIs and data, hosted on Supabase, Neon, Vercel or AWS in your account.' },
+  ]}
+  fit={['Founders with funding or revenue who need a first version', 'Product teams who need extra design or engineering capacity', 'Businesses turning an internal process into software']}
+  notFit={['Equity-only or unpaid work', 'Projects without a decision maker on calls', 'Clones of existing apps']}
+/>

@@ -1,0 +1,24 @@
+---
+import Service from '../../components/Service.astro';
+---
+<Service
+  title="AI automation and integration"
+  description="AI assistants, document search and workflow automations for UK and international teams, scoped with an ROI case before anything is built."
+  eyebrow="AI"
+  headline="AI that saves your team real hours, not another demo."
+  lede="We find the tasks where AI pays for itself, show you the numbers, and then build it into the tools you already use. You own the accounts and the prompts, and you see exactly what it costs to run."
+  group="AI"
+  outcomes={[
+    { t: 'A business case first', p: 'An audit maps your workflows and estimates the hours and money each automation saves, so you build only what pays back.' },
+    { t: 'Tested before it goes live', p: 'Every assistant gets an evaluation set of real questions, so you know how often it is right before your customers do.' },
+    { t: 'Built into your stack', p: 'Slack, HubSpot, Google Workspace, Notion or your own app. People keep working where they already work.' },
+  ]}
+  stack={[
+    { name: 'OpenAI and Claude APIs', use: 'Assistants, extraction, summarising and drafting.' },
+    { name: 'Postgres with pgvector', use: 'Search and answers over your own documents (RAG).' },
+    { name: 'n8n or Make', use: 'Workflow automations your team can see and edit.' },
+    { name: 'Langfuse or similar', use: 'Logging, cost tracking and quality checks in production.' },
+  ]}
+  fit={['Teams that repeat the same document or support work daily', 'SaaS products adding an AI feature', 'Operations with data spread across several tools']}
+  notFit={['Replacing regulated professional advice', 'Projects with no data access', '"Add AI" with no problem to solve']}
+/>

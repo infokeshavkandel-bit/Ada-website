@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from './Cta.astro';
+import PriceCard from './PriceCard.astro';
+import CurrencySwitch from './CurrencySwitch.astro';
+import { packages } from '../data/site';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+interface Props {
+  title: string; description: string; eyebrow: string; headline: string; lede: string;
+  group: string; outcomes: { t: string; p: string }[]; stack: { name: string; use: string }[];
+  fit: string[]; notFit: string[];
+}
+const { title, description, eyebrow, headline, lede, group, outcomes, stack, fit, notFit } = Astro.props;
+const pk = packages.filter((p) => p.group === group);
+const serviceSchema = { '@context': 'https://schema.org', '@type': 'Service', name: title, provider: { '@type': 'Organization', name: 'Anchor Digital Agency' }, areaServed: ['GB', 'US', 'AU', 'EU'], description };
+---
+<Layout title={title} description={description} schema={[serviceSchema]}>
+  <section class="wrap page-head">
+    <p class="crumbs"><a href={href('')}>Home</a> / Services / {eyebrow}</p>
+    <h1>{headline}</h1>
+    <p class="lede">{lede}</p>
+    <div class="actions"><a class="btn btn-primary" href={href('contact#brief')}>Start a project <span class="arrow">→</span></a><a class="btn btn-ghost" href={href('pricing')}>All pricing</a></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><p class="label">What you get</p><h2>Outcomes, not deliverables.</h2></div>
+      <div class="grid-3">{outcomes.map((o) => <div class="stack" style="gap:8px;border-top:2px solid var(--ink);padding-top:18px"><h3>{o.t}</h3><p style="color:var(--muted)">{o.p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="toolbar"><div class="stack" style="gap:10px"><p class="label">Packages</p><h2>Fixed scope, published prices.</h2></div><CurrencySwitch /></div>
+      <div class="prices">{pk.map((p) => <PriceCard pkg={p} />)}</div>
+      <p style="margin-top:20px;color:var(--muted);font-size:.92rem">Prices are starting points for a typical scope. You get a fixed quote after the teardown or discovery sprint.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack"><p class="label">Tools we choose from</p><h2>The right stack for the job.</h2>
+        <div class="table-scroll prose" style="max-width:none"><table><thead><tr><th>Tool</th><th>When we use it</th></tr></thead><tbody>{stack.map((s) => <tr><td><strong>{s.name}</strong></td><td>{s.use}</td></tr>)}</tbody></table></div>
+      </div>
+      <div class="grid-2" style="gap:24px">
+        <div class="panel stack"><p class="label" style="color:var(--good)">A good fit</p><ul style="margin:0;padding-left:1.1em;display:grid;gap:8px">{fit.map((f) => <li>{f}</li>)}</ul></div>
+        <div class="panel stack"><p class="label">Not a fit</p><ul style="margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--muted)">{notFit.map((f) => <li>{f}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

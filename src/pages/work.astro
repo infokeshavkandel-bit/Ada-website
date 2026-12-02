@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import { site, selfMetrics as m } from '../data/site';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+---
+<Layout title="Work" description="Case studies from Anchor Digital Agency with real before-and-after numbers, starting with the rebuild of our own website.">
+  <section class="wrap page-head">
+    <p class="crumbs"><a href={href('')}>Home</a> / Work</p>
+    <h1>Case studies with real numbers.</h1>
+    <p class="lede">Every case study here follows one format: the problem, what we did, the stack, and the measured result. We only publish numbers we can show you the source for.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <article class="grid-2" style="align-items:start">
+        <div class="stack" style="gap:18px">
+          <p class="label"><b>Case study 01</b> · Our own website · 2026</p>
+          <h2>From a WordPress theme to a 100-score studio site.</h2>
+          <p class="lede">Our old site was a lightly edited theme with no case studies, no prices and no way to qualify a lead. We rebuilt it the way we build for clients.</p>
+        </div>
+        <div class="prose">
+          <h3>Problem</h3>
+          <p>A heavy page builder, no meta descriptions or schema, zoom disabled on mobile, and a contact page with no form. Nothing on the site helped an overseas buyer decide to get in touch.</p>
+          <h3>What we did</h3>
+          <ul>
+            <li>Narrowed the offer to three services with published starting prices.</li>
+            <li>Added a speed check, a free teardown offer and a qualifying brief form.</li>
+            <li>Rebuilt as static pages with Astro, with no JavaScript framework sent to the browser.</li>
+            <li>Added Organization, Service and FAQ schema and opened robots.txt to AI crawlers.</li>
+          </ul>
+          <h3>Stack</h3>
+          <p class="mono" style="font-size:.95rem">Astro · TypeScript · vanilla CSS · Google Fonts · Vercel or Cloudflare Pages</p>
+        </div>
+      </article>
+      <div class="metrics" style="margin-top:40px">
+        <div><span class="label">Performance</span><strong>{m.performance}</strong><span>Lighthouse, mobile</span></div>
+        <div><span class="label">Accessibility</span><strong>{m.accessibility}</strong><span>Lighthouse audit</span></div>
+        <div><span class="label">LCP</span><strong>{m.lcp}</strong><span>Target ≤ 2.5 s</span></div>
+        <div><span class="label">Layout shift</span><strong>{m.cls}</strong><span>Target ≤ 0.1</span></div>
+        <div><span class="label">Page weight</span><strong>{m.weight}</strong><span>Home page, including fonts</span></div>
+      </div>
+      <p style="margin-top:14px;color:var(--muted);font-size:.88rem">{m.tool}, {m.date}. Lab results. Field data from real visitors will be added after 28 days of traffic.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap offer">
+      <div class="stack" style="gap:18px">
+        <p class="label">Your project here</p>
+        <h2>Be one of our {site.foundingSlots} founding case studies.</h2>
+        <p class="lede">Founding clients get 30% off any website or product package. In return, we publish the before-and-after numbers here and you leave an honest review on Clutch.</p>
+        <div class="actions"><a class="btn btn-primary" href={href('contact#brief')}>Claim a founding slot <span class="arrow">→</span></a></div>
+      </div>
+      <div class="panel stack">
+        <p class="label">What we measure on every project</p>
+        <ul style="margin:0;padding-left:1.1em;display:grid;gap:8px">
+          <li>Load time and Core Web Vitals, before and after</li>
+          <li>Conversion rate on the main action</li>
+          <li>Leads or sign-ups per month</li>
+          <li>Accessibility issues found and fixed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Layout>

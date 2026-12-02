@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import { site, selfMetrics as m } from '../data/site';
+import { faq } from '../data/faq';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+
+const services = [
+  { tag: 'Websites', href: 'services/websites', title: 'Conversion websites', text: 'Marketing sites and launch pages on Framer, Webflow or Next.js. Fast, accessible and wired to your analytics and CRM.', from: '£1,200 · $1,500' },
+  { tag: 'Products', href: 'services/product', title: 'Product design and MVPs', text: 'Discovery sprints, UX and UI, design systems, and web or mobile builds shipped in fixed-price milestones.', from: '£2,400 · $3,000' },
+  { tag: 'AI', href: 'services/ai', title: 'AI automation', text: 'Assistants, document search and workflow automations that save measurable hours, with an ROI case before we build.', from: '£1,200 · $1,500' },
+];
+const steps = [
+  { t: 'Teardown and brief', d: 'Days 1–2', p: 'We audit what you have, agree goals and KPIs, and send a fixed quote.' },
+  { t: 'Structure and copy', d: 'Days 3–4', p: 'Sitemap, wireframes and conversion copy you can react to.' },
+  { t: 'Visual design', d: 'Days 5–7', p: 'Key screens in Figma with two rounds of revisions.' },
+  { t: 'Build and QA', d: 'Days 8–12', p: 'Built and tested against speed, accessibility, devices and forms.' },
+  { t: 'Launch and handover', d: 'Days 13–14', p: 'Go live, a recorded CMS walkthrough, and your speed report.' },
+];
+---
+<Layout title={site.name} description="Kathmandu product studio building fast, conversion-focused websites, MVPs and AI automations for UK and global companies. Fixed prices, UK-hours overlap, you own the code." schema={[faqSchema]}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label reveal"><b>●</b> Product studio · Kathmandu, working with the UK, US and Australia</p>
+        <h1 class="reveal reveal-2">Fast websites and real products, <em>built in Kathmandu</em> for teams everywhere.</h1>
+        <p class="lede reveal reveal-3">Anchor is an eight-person design and engineering studio. We build conversion-focused websites, MVPs and AI automations at fixed prices, and we are online for your whole UK morning.</p>
+        <div class="actions reveal reveal-3">
+          <a class="btn btn-primary" href={href('contact#brief')}>Start a project <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href={href('contact#teardown')}>Get a free website teardown</a>
+        </div>
+        <div class="hero-notes"><span>Fixed-price milestones</span><span>Speed and accessibility guaranteed</span><span>You own the code</span></div>
+      </div>
+
+      <aside class="spec reveal reveal-2" aria-label="How this page performs">
+        <div class="spec-head"><span class="label">This page, measured</span><span class="pill">Passing</span></div>
+        <div>
+          <div class="spec-row"><span class="k">Largest paint<small>LCP, main content visible</small></span><span class="target">≤ 2.5 s</span><span class="v">{m.lcp}</span></div>
+          <div class="spec-row"><span class="k">Blocking time<small>TBT, how fast it responds</small></span><span class="target">≤ 200 ms</span><span class="v">{m.tbt}</span></div>
+          <div class="spec-row"><span class="k">Layout shift<small>CLS, nothing jumps around</small></span><span class="target">≤ 0.1</span><span class="v">{m.cls}</span></div>
+          <div class="spec-row"><span class="k">Accessibility<small>Lighthouse audit score</small></span><span class="target">100</span><span class="v">{m.accessibility}</span></div>
+        </div>
+        <div class="clock" data-clock>
+          <div><span class="label">Kathmandu</span><strong data-ktm>--:--</strong></div>
+          <div><span class="label">London</span><strong data-ldn>--:--</strong></div>
+          <div><span class="label">UK overlap</span><strong data-overlap style="font-size:1rem">09:00–13:15</strong><span class="pill off" data-status>Studio hours</span></div>
+        </div>
+        <div class="spec-foot">{m.tool}, {m.date}. We publish these numbers for every site we ship.</div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proof">
+      <div><strong>8 people</strong><span>All in-house in Kathmandu. No freelancer chains.</span></div>
+      <div><strong>Fixed price</strong><span>Agreed up front, paid by milestone in GBP, USD or AUD.</span></div>
+      <div><strong>4+ hours</strong><span>Of live overlap with the UK every working day.</span></div>
+      <div><strong>WCAG 2.2 AA</strong><span>Accessible by default, ready for UK and EU rules.</span></div>
+    </div>
+  </div>
+
+  <section class="section" style="border-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">What we do</p>
+        <h2>Three things, done properly.</h2>
+        <p class="lede">Most clients start with a website or a discovery sprint, then keep us on to build the product behind it.</p>
+      </div>
+      <div class="rows">
+        {services.map((s) => (
+          <a class="row" href={href(s.href)}>
+            <span class="label">{s.tag}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="from">from {s.from} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="speed">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="gap:18px">
+        <p class="label">Free tool</p>
+        <h2>Is your website losing you leads?</h2>
+        <p class="lede">Google measures every site against three Core Web Vitals. In a Google and Deloitte study, a 0.1 second faster mobile site lifted lead-form progress by 21.6%. Test yours against the same targets we build to.</p>
+      </div>
+      <div class="check panel" data-speedcheck>
+        <form>
+          <label class="label" for="speed-url" style="flex-basis:100%">Your website address</label>
+          <input id="speed-url" name="url" type="text" inputmode="url" placeholder="yourcompany.co.uk" autocomplete="url" required />
+          <button class="btn btn-primary" type="submit">Test my site</button>
+        </form>
+        <p data-msg hidden aria-live="polite" style="color:var(--muted)"></p>
+        <div class="result" data-out hidden>
+          <div><span class="label">Score</span><strong data-score>–</strong></div>
+          <div><span class="label">LCP</span><strong data-lcp>–</strong></div>
+          <div><span class="label">TBT</span><strong data-tbt>–</strong></div>
+          <div><span class="label">CLS</span><strong data-cls>–</strong></div>
+        </div>
+        <a class="btn btn-ghost" href={href('contact#teardown')}>Get the full teardown free <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="stack" style="gap:18px">
+        <p class="label">Why teams pick us</p>
+        <h2>Studio quality, at a price that makes sense.</h2>
+        <p class="lede">We price above Nepal's commodity shops and well below UK studios, because we sell outcomes at a fixed price, not hours.</p>
+      </div>
+      <div class="stack" style="gap:28px">
+        <div class="stack" style="gap:6px"><h3>You talk to the people doing the work</h3><p style="color:var(--muted)">Your designer and engineers join the calls and share a Slack channel with you. No account managers relaying messages.</p></div>
+        <div class="stack" style="gap:6px"><h3>A fixed price before we start</h3><p style="color:var(--muted)">A paid discovery or a free teardown turns your idea into a scope and a number. Change requests are priced before they are built.</p></div>
+        <div class="stack" style="gap:6px"><h3>Engineering you would hire in-house</h3><p style="color:var(--muted)">TypeScript, code review on every pull request, automated tests and CI. Code lives in your GitHub from day one.</p></div>
+        <div class="stack" style="gap:6px"><h3>Written updates you can read in five minutes</h3><p style="color:var(--muted)">A weekly status note and a demo at the end of every iteration, so you always know what is done and what is next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">How a website project runs</p>
+        <h2>Live in two weeks, when the scope is right.</h2>
+        <p class="lede">Launch pages and small sites with content ready follow this 14-day plan. Larger builds use the same stages over 6 to 10 weeks.</p>
+      </div>
+      <ol class="steps">{steps.map((s) => <li><span class="days">{s.d}</span><h3>{s.t}</h3><p>{s.p}</p></li>)}</ol>
+      <p style="margin-top:32px"><a href={href('process')}>See the full process and what you get at each stage →</a></p>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap offer">
+      <div class="stack" style="gap:18px">
+        <p class="label">Founding clients · 2026–27</p>
+        <h2>{site.foundingSlots} slots at 30% off, in exchange for a case study.</h2>
+        <p class="lede">We are building our international portfolio. Pick any website or product package, and we take 30% off the price. In return you share your real before-and-after numbers and a review on Clutch.</p>
+        <div class="actions"><a class="btn btn-primary" href={href('contact#brief')}>Claim a founding slot <span class="arrow">→</span></a></div>
+      </div>
+      <div class="stack" style="justify-items:start">
+        <div class="slots" aria-label={`${site.foundingSlots} of ${site.foundingSlots} slots open`}>{Array.from({ length: site.foundingSlots }, (_, i) => <span>{String(i + 1).padStart(2, '0')}</span>)}</div>
+        <p class="label">{site.foundingSlots} of {site.foundingSlots} open</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2" style="align-items:start">
+      <div class="stack" style="gap:18px;position:sticky;top:96px">
+        <p class="label">Questions</p>
+        <h2>What UK clients ask us first.</h2>
+        <p class="lede">Something else? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><div>{f.a}</div></details>)}</div>
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

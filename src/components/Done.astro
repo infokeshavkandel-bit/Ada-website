@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+---
+<div data-done hidden class="notice" aria-live="polite">
+  <div data-sent hidden class="stack" style="gap:8px">
+    <h3>Thanks, we have your message.</h3>
+    <p>You will hear from a real person within one UK business day.</p>
+  </div>
+  <div data-manual hidden class="stack" style="gap:10px">
+    <h3>Your brief is ready. Please email it to us.</h3>
+    <p>Copy the text below and send it to our address. We reply within one UK business day.</p>
+    <div class="copyline"><code>{site.email}</code><button class="btn btn-ghost btn-sm" type="button" data-copy={site.email}>Copy email</button></div>
+    <pre data-brief></pre>
+    <div><button class="btn btn-primary btn-sm" type="button" data-copy-from="[data-done]:not([hidden]) pre">Copy brief</button></div>
+  </div>
+</div>

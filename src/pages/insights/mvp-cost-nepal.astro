@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Cta from '../../components/Cta.astro';
+import { linker } from '../../lib/link';
+const href = linker(Astro.url.pathname);
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'What does it cost to build an MVP with a team in Nepal?', datePublished: '2026-11-04', author: { '@type': 'Organization', name: 'Anchor Digital Agency' } };
+---
+<Layout title="What does an MVP cost with a Nepal team?" description="Typical prices for building an MVP with a Nepal-based studio in 2026, what drives the cost, and how to compare offshore quotes." schema={[article]}>
+  <section class="wrap page-head">
+    <p class="crumbs"><a href={href('')}>Home</a> / Insights</p>
+    <h1>What does it cost to build an MVP with a team in Nepal?</h1>
+    <p class="mono" style="color:var(--muted);font-size:.85rem">Published 4 November 2026 · 4 min read</p>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(64px,9vw,120px)">
+    <article class="prose">
+      <p class="lede" style="color:var(--ink)"><strong>Short answer:</strong> a focused web or mobile MVP built by a Nepal studio usually costs between £12,000 and £50,000 (about $15,000 to $60,000), over 8 to 16 weeks. A one-to-three-week discovery sprint, at £2,400 to £6,500, should come first and turn that range into a fixed price.</p>
+
+      <h2>Typical rates in Nepal</h2>
+      <p>Most Nepali development companies listed on Clutch bill $25 to $49 an hour. A few design-led and specialist firms charge $50 to $150. Rates sit at a similar level to India and the Philippines, and well below UK or US agencies.</p>
+      <p>Hourly rates are a weak way to compare offers, though. A cheaper team that needs twice the hours costs more. Ask for a fixed price per milestone, and compare what is included.</p>
+
+      <h2>What drives the price</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Factor</th><th>Lower cost</th><th>Higher cost</th></tr></thead>
+        <tbody>
+          <tr><td>Platforms</td><td>Web app only</td><td>Web plus iOS and Android</td></tr>
+          <tr><td>Users and roles</td><td>One user type</td><td>Admins, teams, permissions</td></tr>
+          <tr><td>Integrations</td><td>Payments and email</td><td>CRM, ERP, custom APIs</td></tr>
+          <tr><td>AI features</td><td>None, or one assistant</td><td>Search over your data, agents</td></tr>
+          <tr><td>Design</td><td>UI kit, light branding</td><td>Custom design system</td></tr>
+          <tr><td>Compliance</td><td>Standard GDPR</td><td>Health, finance, audits</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>How to compare offshore quotes</h2>
+      <ol>
+        <li><strong>Is the price fixed?</strong> Hourly estimates move. Fixed milestones protect your budget.</li>
+        <li><strong>Who owns the code?</strong> It should live in your GitHub from the first day.</li>
+        <li><strong>Are tests and code review included?</strong> If not, you pay for them later as bugs.</li>
+        <li><strong>When will you talk?</strong> Check the overlap with your working hours. Kathmandu covers the full UK morning.</li>
+        <li><strong>Can you see proof?</strong> Look for case studies with numbers and verified reviews on Clutch or GoodFirms.</li>
+      </ol>
+
+      <h2>Where Anchor fits</h2>
+      <p>Our <a href={href('services/product')}>discovery sprint</a> starts from £2,400 and our <a href={href('services/product')}>MVP builds</a> start from £12,000, in fixed-price milestones. See all prices on our <a href={href('pricing')}>pricing page</a>.</p>
+      <p style="color:var(--muted);font-size:.9rem">Sources: Clutch Nepal developer listings, 2026; Kathmandu Post, February 2026, on Nepal's IT exports.</p>
+    </article>
+  </section>
+  <Cta title="Want a fixed price for your MVP?" text="Send a short brief. We reply within one UK business day with a range and a plan for the discovery sprint." />
+</Layout>

@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cta from '../components/Cta.astro';
+import { linker } from '../lib/link';
+const href = linker(Astro.url.pathname);
+const stages = [
+  { t: 'Teardown and discovery', d: 'Website: days 1–2 · Product: 1–3 weeks', p: 'We review your current site or idea, your analytics and your competitors, and interview the people who matter.', get: 'A one-page brief, agreed KPIs and a fixed quote.' },
+  { t: 'Structure and copy', d: 'Days 3–4', p: 'Sitemap, user flows and wireframes, plus a first draft of the copy written for conversion. AI helps with drafts. A person edits every word.', get: 'Wireframes and copy you can comment on.' },
+  { t: 'Visual design', d: 'Days 5–7', p: 'Key pages or screens in Figma, built on a design system so new pages are quick later.', get: 'Figma designs with two rounds of revisions.' },
+  { t: 'Build and QA', d: 'Days 8–12', p: 'Built on the agreed stack, with code review on every change. We test speed, accessibility, devices, forms, schema, redirects and analytics.', get: 'A staging link and a QA checklist.' },
+  { t: 'Launch and handover', d: 'Days 13–14', p: 'We go live, record a walkthrough of your CMS, and book a review a month after launch.', get: 'Speed and accessibility report, video guide, all accounts in your name.' },
+];
+const rituals = [
+  { t: 'Shared Slack channel', p: 'Talk directly with your designer and engineers.' },
+  { t: 'Weekly written status', p: 'Done, next, risks and decisions needed, in one short note.' },
+  { t: 'Demo every iteration', p: 'A live call or recorded video every one or two weeks.' },
+  { t: 'UK morning calls', p: 'Calls before lunch, UK time. Evening slots for US clients.' },
+];
+---
+<Layout title="Process" description="How Anchor Digital Agency runs website and product projects: fixed scope, five stages, weekly written updates and calls in UK hours.">
+  <section class="wrap page-head">
+    <p class="crumbs"><a href={href('')}>Home</a> / Process</p>
+    <h1>A process built for working across time zones.</h1>
+    <p class="lede">Fixed scope, five stages and a written record of every decision. The timings below are for a launch page or small site. Larger builds use the same stages over more weeks.</p>
+  </section>
+  <section class="section">
+    <div class="wrap rows">
+      {stages.map((s, i) => (
+        <div class="row" style="grid-template-columns:90px minmax(0,1fr) minmax(0,1fr)">
+          <span class="label"><b>{String(i + 1).padStart(2, '0')}</b></span>
+          <div class="stack" style="gap:6px"><h3>{s.t}</h3><span class="mono" style="color:var(--muted);font-size:.85rem">{s.d}</span></div>
+          <div class="stack" style="gap:10px"><p>{s.p}</p><p><strong>You get:</strong> {s.get}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><p class="label">How we stay in touch</p><h2>You always know where things stand.</h2></div>
+      <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">{rituals.map((r) => <div class="stack" style="gap:8px;border-top:2px solid var(--ink);padding-top:18px"><h3>{r.t}</h3><p style="color:var(--muted)">{r.p}</p></div>)}</div>
+    </div>
+  </section>
+  <Cta />
+</Layout>
