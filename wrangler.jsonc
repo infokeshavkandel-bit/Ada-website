@@ -2,6 +2,9 @@
   // Cloudflare Workers static-assets deploy (free plan). Built by `npm run build`.
   "name": "ada-website",
   "compatibility_date": "2026-11-01",
+  // Keep the free ada-website.<account>.workers.dev address switched on.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
