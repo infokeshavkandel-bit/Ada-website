@@ -18,13 +18,16 @@ export const site = {
   // header button reads "Send a brief" and goes to the contact form instead.
   bookingUrl: 'https://cal.com/keshav-kandel-otejt7/15min',
   // Where the contact and teardown forms send submissions.
-  // Now: the n8n "ADA lead intake" workflow (speed check, AI talking points, HubSpot,
+  // Now (2026-12-02): Web3Forms, emails each lead to anchordigitalagency@gmail.com, because the
+  // n8n cloud trial ended. After n8n moves to Oracle, switch back to
+  // 'https://<oracle-n8n-address>/webhook/ada-lead' and clear formAccessKey.
+  // Before: the n8n "ADA lead intake" workflow (speed check, AI talking points, HubSpot,
   // ClickUp "Needs Keshav" task, confirmation email). This URL changes when n8n moves to
   // self-hosting: update it here then.
   // Fallback: Web3Forms ('https://api.web3forms.com/submit' plus a free access key below).
   // If the endpoint fails, the form shows visitors a brief to copy and email instead.
-  formEndpoint: 'https://anchordigital.app.n8n.cloud/webhook/ada-lead',
-  formAccessKey: '',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: '65013011-538a-42d0-810a-548239518956',
   // Studio hours in Kathmandu time, used by the live overlap clock.
   hours: { start: 10, end: 19 },
   foundingSlots: 3,
